@@ -70,10 +70,11 @@ h2 em{color:var(--club)}
 .nav .logo svg{width:76px;height:55px}
 .links{display:none}
 .lang{display:flex;align-items:center}
-.lang button{position:relative;min-width:40px;height:48px;font:500 13.500px/1 var(--sans);letter-spacing:.1em;color:inherit;opacity:.72}
-.lang button+button::before{content:"·";position:absolute;left:-2px;top:50%;transform:translateY(-50%)}
+.lang button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-width:48px;height:48px;font:500 13.500px/1 var(--sans);letter-spacing:.06em;color:inherit}.lang button span{opacity:.75}
+.ban{width:18px;height:12px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(24,48,31,.22)}
+@media(min-width:350px) and (max-width:1199px){.lang button{min-width:56px}}
 .lang button span{padding:5px 1px;border-bottom:1.500px solid transparent}
-.lang button[aria-pressed=true]{opacity:1}.lang button[aria-pressed=true] span{border-color:currentColor}
+.lang button[aria-pressed=true] span{opacity:1;border-color:currentColor}
 .nav .b-club{display:none}
 .burger{width:48px;height:48px;position:relative}
 .burger i{position:absolute;left:12px;right:12px;height:1.500px;background:currentColor;transition:transform .4s var(--ease);top:19px}.burger i+i{top:28px}
@@ -89,6 +90,7 @@ h2 em{color:var(--club)}
 @media(min-width:1200px){
   :root{--nav:88px}.nav .logo svg{width:94px;height:67px}
   .burger,.menu{display:none}
+  .lang button{min-width:58px;gap:7px}.ban{width:21px;height:14px}
   .links{display:flex;gap:clamp(2px,.7vw,12px);margin-right:10px}
   .links a{display:flex;align-items:center;min-height:48px;padding:0 9px;font-weight:400;font-size:15.500px;text-decoration:none;white-space:nowrap}
   .links a span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease);padding-bottom:3px}
@@ -337,7 +339,7 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom));background:var(--bo
     <a href="#campo"><span data-i18n="n1">El campo</span></a><a href="#tarifas"><span data-i18n="n2">Tarifas</span></a><a href="#escuela"><span data-i18n="n3">Escuela</span></a><a href="#torneos"><span data-i18n="n4">Torneos</span></a><a href="#opiniones"><span data-i18n="n5">Opiniones</span></a><a href="#llegar"><span data-i18n="n6">Cómo llegar</span></a>
   </nav>
   <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="idioma">
-    <button type="button" data-l="es" lang="es" aria-label="Español" aria-pressed="true"><span>ES</span></button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false"><span>EN</span></button><button type="button" data-l="fr" lang="fr" aria-label="Français" aria-pressed="false"><span>FR</span></button>
+    <button type="button" data-l="es" lang="es" aria-label="Español" aria-pressed="true"><svg class="ban" viewBox="0 0 24 16" aria-hidden="true"><path style="fill:#AA151B" d="M0 0h24v16H0z"/><path style="fill:#F1BF00" d="M0 4h24v8H0z"/></svg><span>ES</span></button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false"><svg class="ban" viewBox="0 0 24 16" aria-hidden="true"><path style="fill:#012169" d="M0 0h24v16H0z"/><path style="stroke:#fff;stroke-width:3.2" d="M0 0l24 16M24 0L0 16"/><path style="stroke:#C8102E;stroke-width:1.3" d="M0 0l24 16M24 0L0 16"/><path style="stroke:#fff;stroke-width:5.2" d="M12 0v16M0 8h24"/><path style="stroke:#C8102E;stroke-width:3" d="M12 0v16M0 8h24"/></svg><span>EN</span></button><button type="button" data-l="fr" lang="fr" aria-label="Français" aria-pressed="false"><svg class="ban" viewBox="0 0 24 16" aria-hidden="true"><path style="fill:#000091" d="M0 0h8v16H0z"/><path style="fill:#fff" d="M8 0h8v16H8z"/><path style="fill:#E1000F" d="M16 0h8v16h-8z"/></svg><span>FR</span></button>
   </div>
   <a class="btn b-club" href="tel:+34610876404" data-i18n="reservar">Reservar salida</a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-i18n-aria="abrir"><i></i><i></i></button>
